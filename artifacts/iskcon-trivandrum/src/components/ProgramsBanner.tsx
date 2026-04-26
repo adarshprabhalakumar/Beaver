@@ -1,6 +1,4 @@
 import { motion } from "framer-motion";
-import banner1 from "@assets/image_1777213580613.png";
-import banner2 from "@assets/image_1777213594667.png";
 import collage from "@assets/image_1777213622109.png";
 import bgImage from "@assets/a2df04_2a512c789c9c445797d3034ed867dc9e~mv2_d_5248_3936_s_4_2_1777220275609.avif";
 import personPhoto from "@assets/1_edited_edited_1777220211183.avif";
@@ -73,42 +71,12 @@ export default function ProgramsBanner() {
           </div>
         </motion.div>
 
-        <div className="space-y-8 max-w-6xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="overflow-hidden rounded-lg shadow-2xl border border-primary/30"
-          >
-            <img
-              src={banner1}
-              alt="Sacred programs banner with sacred fire yajna"
-              className="w-full h-auto block"
-              data-testid="img-programs-banner-1"
-            />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="overflow-hidden rounded-lg shadow-2xl border border-primary/30"
-          >
-            <img
-              src={banner2}
-              alt="Sacred programs with Mukunda Datta Das"
-              className="w-full h-auto block"
-              data-testid="img-programs-banner-2"
-            />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2 }}
             className="overflow-hidden rounded-lg shadow-2xl border border-primary/30"
           >
             <img
