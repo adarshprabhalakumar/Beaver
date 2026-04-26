@@ -4,20 +4,26 @@ import { X } from "lucide-react";
 import bgImage from "@assets/a2df04_2a512c789c9c445797d3034ed867dc9e~mv2_d_5248_3936_s_4_2_1777220275609.avif";
 import personBgImage from "@assets/a2df04_2a512c789c9c445797d3034ed867dc9e~mv2_d_5248_3936_s_4_2_1777221307154.avif";
 import personPhoto from "@assets/1_edited_edited_1777220211183.avif";
-import gallery1 from "@/assets/gallery-1.png";
-import gallery2 from "@/assets/gallery-2.png";
-import gallery3 from "@/assets/gallery-3.png";
-import gallery4 from "@/assets/gallery-4.png";
-import gallery5 from "@/assets/gallery-5.png";
-import gallery6 from "@/assets/gallery-6.png";
+import templeImg1 from "@assets/a2df04_587a497b191f40f78a3e446c27fa294e~mv2_d_4608_3456_s_4_2_1777221961132.avif";
+import templeImg2 from "@assets/a2df04_40d4f1da23ef4bf7a5852be161d536b7~mv2_1777221961134.avif";
+import templeImg3 from "@assets/a2df04_65497e1dcc4946f18618ea5f1bd279ea~mv2_d_3872_2592_s_4_2_1777221961136.avif";
+import templeImg4 from "@assets/a2df04_165e89ba02a44317a949a74dc5f5ea01~mv2_d_4608_3456_s_4_2_1777221961137.avif";
+import templeImg5 from "@assets/a2df04_500ac0e004414b28b2197eeada784847~mv2_d_3264_2448_s_4_2_1777221961139.avif";
+import templeImg6 from "@assets/a2df04_3cf1809d0f104475a5599e65631463cb~mv2_d_3648_2736_s_4_2_1777221961140.avif";
+import templeImg7 from "@assets/a2df04_cd03a65e5dd44b9eb6da8dc7cd76a9a8~mv2_d_3648_2736_s_4_2_1777221961142.avif";
+import templeImg8 from "@assets/a2df04_487a0a6aed964a7c98543f394c3ccd26~mv2_d_3264_2448_s_4_2_1777221961144.avif";
+import templeImg9 from "@assets/a2df04_e1ca2b2dc26041c78afc3d3c73816ca4~mv2_d_3840_2160_s_2_1777221961145.avif";
 
 const galleryImages = [
-  { src: gallery1, alt: "Radha Krishna Deities" },
-  { src: gallery2, alt: "Fire Yagna" },
-  { src: gallery3, alt: "Kirtan Chanting" },
-  { src: gallery4, alt: "Brass Lamps" },
-  { src: gallery5, alt: "Marigold Altar" },
-  { src: gallery6, alt: "Sankirtan Procession" }
+  { src: templeImg1, alt: "Temple Devotional Gathering" },
+  { src: templeImg2, alt: "Sacred Temple Moment" },
+  { src: templeImg3, alt: "Devotees in Worship" },
+  { src: templeImg4, alt: "Temple Festival" },
+  { src: templeImg5, alt: "Kirtan Assembly" },
+  { src: templeImg6, alt: "Bhakti Gathering" },
+  { src: templeImg7, alt: "Sacred Ceremony" },
+  { src: templeImg8, alt: "Temple Service" },
+  { src: templeImg9, alt: "Devotional Procession" }
 ];
 
 export default function ProgramsBanner() {
