@@ -10,6 +10,26 @@ export default function Hero() {
           alt="Fire Yagna Ritual" 
           className="w-full h-full object-cover object-center"
         />
+        {/* Fire flicker overlays */}
+        <div className="absolute inset-0 fire-flicker-1 mix-blend-screen pointer-events-none" />
+        <div className="absolute inset-0 fire-flicker-2 mix-blend-overlay pointer-events-none" />
+        <div className="absolute inset-0 fire-glow mix-blend-screen pointer-events-none" />
+        {/* Floating embers */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          {Array.from({ length: 24 }).map((_, i) => (
+            <span
+              key={i}
+              className="ember"
+              style={{
+                left: `${20 + (i * 67) % 60}%`,
+                animationDelay: `${(i * 0.4) % 8}s`,
+                animationDuration: `${5 + (i % 5)}s`,
+                width: `${2 + (i % 4)}px`,
+                height: `${2 + (i % 4)}px`,
+              }}
+            />
+          ))}
+        </div>
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-[#311012]/90" />
       </div>
 
