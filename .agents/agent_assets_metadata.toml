@@ -1,0 +1,50 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "0le88m37l_BWNhX18me78"
+uri = "file://artifacts/iskcon-trivandrum/src/assets/monk-portrait.png"
+type = "image"
+title = "monk portrait"
+
+[[generated]]
+id = "bpo5EJWWUhMavUEqSA-YK"
+uri = "file://artifacts/iskcon-trivandrum/src/assets/fire-bg.png"
+type = "image"
+title = "fiery background"
+
+[[generated]]
+id = "tAhIGtcsjM3He2BqKVt8Q"
+uri = "file://artifacts/iskcon-trivandrum/src/assets/gallery-1.png"
+type = "image"
+title = "radha krishna deities"
+
+[[generated]]
+id = "Y9xsg0LaFY5XY1UN3G1lm"
+uri = "file://artifacts/iskcon-trivandrum/src/assets/gallery-2.png"
+type = "image"
+title = "fire yagna"
+
+[[generated]]
+id = "QqvUzxoAAClD2slSTsb6o"
+uri = "file://artifacts/iskcon-trivandrum/src/assets/gallery-3.png"
+type = "image"
+title = "kirtan chanting"
+
+[[generated]]
+id = "LXpKD7Jy88CSCvrwURDpA"
+uri = "file://artifacts/iskcon-trivandrum/src/assets/gallery-4.png"
+type = "image"
+title = "brass lamps"
+
+[[generated]]
+id = "QkqBQQfVwFYZcvxUmppVQ"
+uri = "file://artifacts/iskcon-trivandrum/src/assets/gallery-5.png"
+type = "image"
+title = "marigold altar"
+
+[[generated]]
+id = "jdgLEzceGnME7ddgYaDml"
+uri = "file://artifacts/iskcon-trivandrum/src/assets/gallery-6.png"
+type = "image"
+title = "sankirtan procession"
