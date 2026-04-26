@@ -89,19 +89,7 @@ export default function ProgramsBanner() {
             <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-secondary/70 to-black/80" />
           </motion.div>
 
-          <div className="relative z-10 grid md:grid-cols-[1fr_2fr] gap-8 items-center p-6 md:p-10">
-            <motion.div className="relative" style={{ y: photoY }}>
-              <div className="absolute -inset-2 bg-gradient-to-br from-primary/40 to-accent/40 rounded-xl blur-xl opacity-70" />
-              <div className="relative overflow-hidden rounded-xl border-2 border-primary/60 shadow-2xl">
-                <img
-                  src={personPhoto}
-                  alt="Manohar Gaura Das"
-                  className="w-full h-auto block"
-                  style={{ transform: "scaleX(-1)" }}
-                  data-testid="img-person-photo"
-                />
-              </div>
-            </motion.div>
+          <div className="relative z-10 grid md:grid-cols-[2fr_1fr] gap-8 items-center p-6 md:p-10">
             <motion.div style={{ opacity: textOpacity }}>
               <p className="font-serif text-primary text-sm tracking-widest uppercase mb-2">
                 Spiritual Guide
@@ -121,6 +109,17 @@ export default function ProgramsBanner() {
                 Secretary of ISKCON Trivandrum – Pallichal, disciple of H.H. Jayapataka Swami
                 Maharaj, serving for over 20 years.
               </p>
+            </motion.div>
+            <motion.div className="relative" style={{ y: photoY }}>
+              <div className="absolute -inset-2 bg-gradient-to-br from-primary/40 to-accent/40 rounded-xl blur-xl opacity-70" />
+              <div className="relative overflow-hidden rounded-xl border-2 border-primary/60 shadow-2xl">
+                <img
+                  src={personPhoto}
+                  alt="Manohar Gaura Das"
+                  className="w-full h-auto block"
+                  data-testid="img-person-photo"
+                />
+              </div>
             </motion.div>
           </div>
         </motion.div>
