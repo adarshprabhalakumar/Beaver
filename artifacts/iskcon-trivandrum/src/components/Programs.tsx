@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import fireBg from "@/assets/fire-bg.png";
+import fireBg from "@assets/ChatGPT_Image_Apr_26,_2026,_11_12_14_AM_(1)_1777214040105.png";
 
 const programs = [
   "Śrīmad Bhāgavata Saptāham",
@@ -11,10 +11,11 @@ const programs = [
 export default function Programs() {
   return (
     <section id="programs" className="py-24 relative overflow-hidden bg-secondary text-white">
-      <div className="absolute inset-0 opacity-40 mix-blend-overlay">
-        <img src={fireBg} alt="Fire background texture" className="w-full h-full object-cover" />
+      <div className="absolute inset-0">
+        <img src={fireBg} alt="Sage teaching disciples in the forest" className="w-full h-full object-cover" />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-t from-secondary via-transparent to-secondary opacity-80" />
+      <div className="absolute inset-0 bg-secondary/70" />
+      <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/50 to-secondary/70" />
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
