@@ -10,7 +10,7 @@ const programs = [
 
 export default function Programs() {
   return (
-    <section className="py-24 relative overflow-hidden bg-secondary text-white">
+    <section id="programs" className="py-24 relative overflow-hidden bg-secondary text-white">
       <div className="absolute inset-0 opacity-40 mix-blend-overlay">
         <img src={fireBg} alt="Fire background texture" className="w-full h-full object-cover" />
       </div>

@@ -43,9 +43,9 @@ export default function Navbar() {
         </div>
 
         <nav className="hidden md:flex items-center gap-8">
-          <button onClick={() => scrollTo("home")} className={`text-sm font-medium tracking-widest hover:text-primary transition-colors ${isScrolled ? "text-secondary" : "text-white/90"}`}>HOME</button>
-          <button onClick={() => scrollTo("about")} className={`text-sm font-medium tracking-widest hover:text-primary transition-colors ${isScrolled ? "text-secondary" : "text-white/90"}`}>ABOUT</button>
-          <button onClick={() => scrollTo("gallery")} className={`text-sm font-medium tracking-widest hover:text-primary transition-colors ${isScrolled ? "text-secondary" : "text-white/90"}`}>GALLERY</button>
+          <button onClick={() => scrollTo("gallery")} className={`text-sm font-medium tracking-widest hover:text-primary transition-colors ${isScrolled ? "text-secondary" : "text-white/90"}`}>YAGNAGALL</button>
+          <button onClick={() => scrollTo("programs")} className={`text-sm font-medium tracking-widest hover:text-primary transition-colors ${isScrolled ? "text-secondary" : "text-white/90"}`}>PROGRAMS</button>
+          <button onClick={() => scrollTo("contact")} className={`text-sm font-medium tracking-widest hover:text-primary transition-colors ${isScrolled ? "text-secondary" : "text-white/90"}`}>CONTACT</button>
         </nav>
 
         <div className="flex items-center gap-4">

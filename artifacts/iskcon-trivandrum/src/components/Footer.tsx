@@ -2,7 +2,7 @@ import { MapPin, Phone, Mail, Facebook, Instagram, Youtube, MessageCircle } from
 
 export default function Footer() {
   return (
-    <footer className="bg-secondary text-white py-16">
+    <footer id="contact" className="bg-secondary text-white py-16">
       <div className="container mx-auto px-6 text-center">
         
         <div className="flex justify-center mb-8">
