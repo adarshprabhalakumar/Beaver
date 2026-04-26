@@ -33,10 +33,21 @@ export default function ProgramsBanner() {
     target: panelRef,
     offset: ["start end", "end start"],
   });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["-15%", "15%"]);
-  const bgScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.1, 1.05, 1.15]);
-  const photoY = useTransform(scrollYProgress, [0, 1], ["8%", "-8%"]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0.6]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ["-18%", "18%"]);
+  const bgScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.15, 1.05, 1.2]);
+  const bgOpacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.4, 1, 1, 0.5]);
+
+  const photoY = useTransform(scrollYProgress, [0, 1], ["12%", "-12%"]);
+  const photoX = useTransform(scrollYProgress, [0, 0.4, 1], ["8%", "0%", "-4%"]);
+  const photoRotate = useTransform(scrollYProgress, [0, 0.5, 1], [3, 0, -2]);
+  const photoScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.9, 1.02, 0.96]);
+  const glowOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.3, 0.9, 0.4]);
+
+  const textX = useTransform(scrollYProgress, [0, 0.4, 1], ["-8%", "0%", "4%"]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0.5]);
+  const headingScale = useTransform(scrollYProgress, [0, 0.4, 1], [0.85, 1, 1.05]);
+  const dividerWidth = useTransform(scrollYProgress, [0.1, 0.5], ["0%", "100%"]);
+  const sheenOpacity = useTransform(scrollYProgress, [0.2, 0.5, 0.8], [0, 0.15, 0]);
 
   return (
     <section id="gallery" className="py-24 relative overflow-hidden">
@@ -78,7 +89,7 @@ export default function ProgramsBanner() {
         >
           <motion.div
             className="absolute inset-0 z-0"
-            style={{ y: bgY, scale: bgScale }}
+            style={{ y: bgY, scale: bgScale, opacity: bgOpacity }}
           >
             <img
               src={personBgImage}
@@ -90,34 +101,65 @@ export default function ProgramsBanner() {
           </motion.div>
 
           <div className="relative z-10 grid md:grid-cols-[2fr_1fr] gap-8 items-center p-6 md:p-10">
-            <motion.div style={{ opacity: textOpacity }}>
-              <p className="font-serif text-primary text-sm tracking-widest uppercase mb-2">
-                Spiritual Guide
-              </p>
-              <h3
-                className="font-serif text-3xl md:text-4xl text-white font-bold mb-4"
-                style={{ textShadow: "0 2px 8px rgba(0,0,0,0.7)" }}
+            <motion.div style={{ opacity: textOpacity, x: textX }}>
+              <motion.p
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="font-serif text-primary text-sm tracking-widest uppercase mb-2"
               >
-                Manohar Gaura Das
-              </h3>
-              <div className="h-px w-20 bg-primary mb-4" />
-              <p className="text-white/90 leading-relaxed text-base md:text-lg">
+                Spiritual Guide
+              </motion.p>
+              <motion.h3
+                style={{ scale: headingScale, transformOrigin: "left center" }}
+                className="font-serif text-3xl md:text-4xl text-white font-bold mb-4"
+              >
+                <span style={{ textShadow: "0 2px 8px rgba(0,0,0,0.7)" }}>Manohar Gaura Das</span>
+              </motion.h3>
+              <motion.div
+                style={{ width: dividerWidth, maxWidth: "5rem" }}
+                className="h-px bg-primary mb-4"
+              />
+              <motion.p
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, delay: 0.3 }}
+                className="text-white/90 leading-relaxed text-base md:text-lg"
+              >
                 An expert Bhāgavatam speaker, life coach and corporate trainer who explains even
                 the most complex philosophy with remarkable clarity.
-              </p>
-              <p className="text-white/80 leading-relaxed text-base md:text-lg mt-3">
+              </motion.p>
+              <motion.p
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, delay: 0.45 }}
+                className="text-white/80 leading-relaxed text-base md:text-lg mt-3"
+              >
                 Secretary of ISKCON Trivandrum – Pallichal, disciple of H.H. Jayapataka Swami
                 Maharaj, serving for over 20 years.
-              </p>
+              </motion.p>
             </motion.div>
-            <motion.div className="relative" style={{ y: photoY }}>
-              <div className="absolute -inset-2 bg-gradient-to-br from-primary/40 to-accent/40 rounded-xl blur-xl opacity-70" />
+            <motion.div
+              className="relative"
+              style={{ y: photoY, x: photoX, rotate: photoRotate, scale: photoScale }}
+            >
+              <motion.div
+                style={{ opacity: glowOpacity }}
+                className="absolute -inset-3 bg-gradient-to-br from-primary/60 via-accent/40 to-primary/60 rounded-xl blur-2xl"
+              />
               <div className="relative overflow-hidden rounded-xl border-2 border-primary/60 shadow-2xl">
                 <img
                   src={personPhoto}
                   alt="Manohar Gaura Das"
                   className="w-full h-auto block"
                   data-testid="img-person-photo"
+                />
+                <motion.div
+                  style={{ opacity: sheenOpacity }}
+                  className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent pointer-events-none"
                 />
               </div>
             </motion.div>
