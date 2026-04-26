@@ -159,3 +159,79 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* ===== Fire Flicker Animations ===== */
+@keyframes fireFlicker1 {
+  0%, 100% { opacity: 0.55; transform: scale(1) translateY(0); }
+  20%      { opacity: 0.75; transform: scale(1.02) translateY(-2px); }
+  40%      { opacity: 0.40; transform: scale(0.99) translateY(1px); }
+  60%      { opacity: 0.85; transform: scale(1.03) translateY(-3px); }
+  80%      { opacity: 0.50; transform: scale(1.01) translateY(0); }
+}
+
+@keyframes fireFlicker2 {
+  0%, 100% { opacity: 0.30; transform: scale(1.02); }
+  25%      { opacity: 0.55; transform: scale(1.04); }
+  50%      { opacity: 0.20; transform: scale(0.98); }
+  75%      { opacity: 0.60; transform: scale(1.05); }
+}
+
+@keyframes fireGlowPulse {
+  0%, 100% { opacity: 0.45; filter: blur(40px); }
+  50%      { opacity: 0.85; filter: blur(60px); }
+}
+
+.fire-flicker-1 {
+  background:
+    radial-gradient(ellipse 40% 60% at 50% 65%, rgba(255, 140, 30, 0.85) 0%, rgba(255, 80, 0, 0.45) 35%, transparent 70%),
+    radial-gradient(ellipse 25% 45% at 50% 70%, rgba(255, 220, 80, 0.9) 0%, transparent 60%);
+  animation: fireFlicker1 1.4s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.fire-flicker-2 {
+  background:
+    radial-gradient(ellipse 35% 55% at 48% 60%, rgba(255, 90, 10, 0.6) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 40% at 52% 68%, rgba(255, 200, 50, 0.55) 0%, transparent 70%);
+  animation: fireFlicker2 0.9s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.fire-glow {
+  background: radial-gradient(ellipse 55% 50% at 50% 60%, rgba(255, 120, 30, 0.5) 0%, rgba(255, 60, 0, 0.2) 40%, transparent 75%);
+  animation: fireGlowPulse 2.2s ease-in-out infinite;
+  will-change: opacity, filter;
+}
+
+/* ===== Floating Embers ===== */
+@keyframes emberRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-50vh) translateX(20px) scale(0.9);
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(-15px) scale(0.4);
+    opacity: 0;
+  }
+}
+
+.ember {
+  position: absolute;
+  bottom: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 220, 120, 1) 0%, rgba(255, 140, 30, 0.9) 50%, rgba(255, 60, 0, 0) 100%);
+  box-shadow: 0 0 8px 2px rgba(255, 160, 40, 0.7);
+  animation-name: emberRise;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-out;
+  will-change: transform, opacity;
+}
