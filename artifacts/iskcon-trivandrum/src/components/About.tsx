@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import monkPortrait from "@/assets/monk-portrait.png";
+import monkPortrait from "@assets/image_1777212559961.png";
 
 export default function About() {
   return (
