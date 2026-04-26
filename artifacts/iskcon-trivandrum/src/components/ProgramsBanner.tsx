@@ -1,7 +1,8 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { X } from "lucide-react";
 import bgImage from "@assets/a2df04_2a512c789c9c445797d3034ed867dc9e~mv2_d_5248_3936_s_4_2_1777220275609.avif";
+import personBgImage from "@assets/a2df04_2a512c789c9c445797d3034ed867dc9e~mv2_d_5248_3936_s_4_2_1777221307154.avif";
 import personPhoto from "@assets/1_edited_edited_1777220211183.avif";
 import gallery1 from "@/assets/gallery-1.png";
 import gallery2 from "@/assets/gallery-2.png";
@@ -21,6 +22,15 @@ const galleryImages = [
 
 export default function ProgramsBanner() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: panelRef,
+    offset: ["start end", "end start"],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ["-15%", "15%"]);
+  const bgScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.1, 1.05, 1.15]);
+  const photoY = useTransform(scrollYProgress, [0, 1], ["8%", "-8%"]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0.6]);
 
   return (
     <section id="gallery" className="py-24 relative overflow-hidden">
@@ -53,51 +63,59 @@ export default function ProgramsBanner() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          ref={panelRef}
+          initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="max-w-5xl mx-auto mb-12 grid md:grid-cols-[1fr_2fr] gap-8 items-center bg-black/40 backdrop-blur-md border border-primary/40 rounded-xl p-6 md:p-8 shadow-2xl"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-5xl mx-auto mb-12 relative overflow-hidden rounded-xl border border-primary/40 shadow-2xl"
         >
-          <div className="relative">
-            <div className="absolute -inset-2 bg-gradient-to-br from-primary/40 to-accent/40 rounded-xl blur-xl opacity-70" />
-            <div className="relative overflow-hidden rounded-xl border-2 border-primary/60 shadow-2xl">
-              <img
-                src={personPhoto}
-                alt="Manohar Gaura Das"
-                className="w-full h-auto block"
-                style={{ transform: "scaleX(-1)" }}
-                data-testid="img-person-photo"
-              />
-            </div>
-          </div>
-          <div>
-            <p className="font-serif text-primary text-sm tracking-widest uppercase mb-2">
-              Spiritual Guide
-            </p>
-            <h3
-              className="font-serif text-3xl md:text-4xl text-white font-bold mb-4"
-              style={{ textShadow: "0 2px 8px rgba(0,0,0,0.7)" }}
-            >
-              Manohar Gaura Das
-            </h3>
-            <div className="h-px w-20 bg-primary mb-4" />
-            <p className="text-white/90 leading-relaxed text-base md:text-lg">
-              Manohar Gaura Das is an expert Bhāgavatam speaker, life coach, motivational speaker
-              and corporate trainer. His speciality is in explaining even the most complex
-              philosophy in the most understandable way. He is the secretary of ISKCON Trivandrum –
-              Pallichal, Kerala, and in-charge of the ISKCON centre at Kudappanakunnu, Trivandrum.
-              A disciple of H.H. Jayapataka Swami Maharaj, he has been serving ISKCON for over 20
-              years.
-            </p>
-            <p className="text-white/90 leading-relaxed text-base md:text-lg mt-4">
-              He holds a BBA in Marketing and an MBA in Marketing with a specialization in
-              Leadership and Training Development. Over the years, he has conducted numerous
-              programs including Bhāgavata Saptāham, Bhagavad Gītā discourses and workshops,
-              corporate training sessions in companies such as HLL, and workshops like
-              "I – Engineering" in engineering colleges, helping people achieve success — both
-              material and spiritual.
-            </p>
+          <motion.div
+            className="absolute inset-0 z-0"
+            style={{ y: bgY, scale: bgScale }}
+          >
+            <img
+              src={personBgImage}
+              alt="Sacred yajna ambient background"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-secondary/85" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-secondary/70 to-black/80" />
+          </motion.div>
+
+          <div className="relative z-10 grid md:grid-cols-[1fr_2fr] gap-8 items-center p-6 md:p-10">
+            <motion.div className="relative" style={{ y: photoY }}>
+              <div className="absolute -inset-2 bg-gradient-to-br from-primary/40 to-accent/40 rounded-xl blur-xl opacity-70" />
+              <div className="relative overflow-hidden rounded-xl border-2 border-primary/60 shadow-2xl">
+                <img
+                  src={personPhoto}
+                  alt="Manohar Gaura Das"
+                  className="w-full h-auto block"
+                  style={{ transform: "scaleX(-1)" }}
+                  data-testid="img-person-photo"
+                />
+              </div>
+            </motion.div>
+            <motion.div style={{ opacity: textOpacity }}>
+              <p className="font-serif text-primary text-sm tracking-widest uppercase mb-2">
+                Spiritual Guide
+              </p>
+              <h3
+                className="font-serif text-3xl md:text-4xl text-white font-bold mb-4"
+                style={{ textShadow: "0 2px 8px rgba(0,0,0,0.7)" }}
+              >
+                Manohar Gaura Das
+              </h3>
+              <div className="h-px w-20 bg-primary mb-4" />
+              <p className="text-white/90 leading-relaxed text-base md:text-lg">
+                An expert Bhāgavatam speaker, life coach and corporate trainer who explains even
+                the most complex philosophy with remarkable clarity.
+              </p>
+              <p className="text-white/80 leading-relaxed text-base md:text-lg mt-3">
+                Secretary of ISKCON Trivandrum – Pallichal, disciple of H.H. Jayapataka Swami
+                Maharaj, serving for over 20 years.
+              </p>
+            </motion.div>
           </div>
         </motion.div>
 
