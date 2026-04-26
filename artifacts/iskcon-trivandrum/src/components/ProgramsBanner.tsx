@@ -48,7 +48,7 @@ export default function ProgramsBanner() {
             style={{ textShadow: "0 2px 8px rgba(0,0,0,0.85)" }}
           >
             Glimpses from our regular scripture readings, fire yajñas, and devotional gatherings
-            led by Mukunda Datta Das.
+            led by Manohar Gaura Das.
           </p>
         </div>
 
@@ -64,8 +64,9 @@ export default function ProgramsBanner() {
             <div className="relative overflow-hidden rounded-xl border-2 border-primary/60 shadow-2xl">
               <img
                 src={personPhoto}
-                alt="Mukunda Datta Das"
+                alt="Manohar Gaura Das"
                 className="w-full h-auto block"
+                style={{ transform: "scaleX(-1)" }}
                 data-testid="img-person-photo"
               />
             </div>
@@ -78,13 +79,24 @@ export default function ProgramsBanner() {
               className="font-serif text-3xl md:text-4xl text-white font-bold mb-4"
               style={{ textShadow: "0 2px 8px rgba(0,0,0,0.7)" }}
             >
-              Mukunda Datta Das
+              Manohar Gaura Das
             </h3>
             <div className="h-px w-20 bg-primary mb-4" />
             <p className="text-white/90 leading-relaxed text-base md:text-lg">
-              A devoted teacher of Vedic wisdom, Mukunda Datta Das has been guiding seekers in
-              Trivandrum through scripture readings, fire yajñas, and spiritual discourses,
-              illuminating the path of bhakti for the upliftment of the community.
+              Manohar Gaura Das is an expert Bhāgavatam speaker, life coach, motivational speaker
+              and corporate trainer. His speciality is in explaining even the most complex
+              philosophy in the most understandable way. He is the secretary of ISKCON Trivandrum –
+              Pallichal, Kerala, and in-charge of the ISKCON centre at Kudappanakunnu, Trivandrum.
+              A disciple of H.H. Jayapataka Swami Maharaj, he has been serving ISKCON for over 20
+              years.
+            </p>
+            <p className="text-white/90 leading-relaxed text-base md:text-lg mt-4">
+              He holds a BBA in Marketing and an MBA in Marketing with a specialization in
+              Leadership and Training Development. Over the years, he has conducted numerous
+              programs including Bhāgavata Saptāham, Bhagavad Gītā discourses and workshops,
+              corporate training sessions in companies such as HLL, and workshops like
+              "I – Engineering" in engineering colleges, helping people achieve success — both
+              material and spiritual.
             </p>
           </div>
         </motion.div>

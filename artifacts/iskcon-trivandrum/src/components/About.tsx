@@ -25,18 +25,18 @@ export default function About() {
           >
             <div className="flex items-center gap-4 mb-6">
               <div className="h-px w-12 bg-primary" />
-              <h2 className="font-serif text-3xl md:text-4xl text-secondary">Mukunda Datta Das</h2>
+              <h2 className="font-serif text-3xl md:text-4xl text-secondary">Manohar Gaura Das</h2>
             </div>
-            
+
             <div className="space-y-6 text-secondary/80 leading-relaxed text-lg">
               <p>
-                Mukunda Datta Das is an expert Bhagavatam Speaker, a Life Coach, Motivational Speaker and Corporate Trainer. His specialty is in explaining even the complex philosophy of the most understandable way.
+                Manohar Gaura Das is an expert Bhāgavatam speaker, a Life Coach, Motivational Speaker and Corporate Trainer. His speciality is in explaining even the most complex philosophy in the most understandable way.
               </p>
               <p>
-                He is the secretary of ISKCON Trivandrum — Kariyavattom, Kerala and incharge of ISKCON center in Trivandrum — Kariyavattom, Kerala. He is a disciple of HH Jayapataka Swami Maharaja. He is serving ISKCON since last 25 years. He has conducted BPs in Maharashtra and PGs in Karnataka.
+                He is the secretary of ISKCON Trivandrum – Pallichal, Kerala and in-charge of the ISKCON centre at Kudappanakunnu, Trivandrum. A disciple of H.H. Jayapataka Swami Maharaj, he has been serving ISKCON for over 20 years. He holds a BBA in Marketing and an MBA in Marketing with a specialization in Leadership and Training Development.
               </p>
               <p>
-                He is specialized in Leadership and Lasting Development. Over the years, he has conducted many programs like Bhagavata Saptaham, Bhagavat Gita discourses &amp; workshops, Corporate training programs at companies like TCS, and lectures for IT, Engineering and Colleges to help people achieve success in material and spiritual life.
+                Over the years, he has conducted many programs like Bhāgavata Saptāham, Bhagavad Gītā discourses &amp; workshops, corporate training programs in companies like HLL, and workshops such as "I – Engineering" in engineering colleges, helping people achieve success — both material and spiritual.
               </p>
             </div>
           </motion.div>
@@ -53,9 +53,9 @@ export default function About() {
               <div className="absolute inset-0 border border-primary/30 rounded-t-full rounded-b-md" />
               <div className="absolute inset-2 border border-primary/10 rounded-t-full rounded-b-md" />
               <div className="aspect-[3/4] overflow-hidden rounded-t-full rounded-b-sm bg-muted/30">
-                <img 
-                  src={monkPortrait} 
-                  alt="Mukunda Datta Das" 
+                <img
+                  src={monkPortrait}
+                  alt="Manohar Gaura Das"
                   className="w-full h-full object-cover"
                 />
               </div>
