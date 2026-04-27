@@ -6,6 +6,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import ProgramsPage from "@/pages/Programs";
 import BhagavataSaptaham from "@/pages/BhagavataSaptaham";
+import BhagavataSatram from "@/pages/BhagavataSatram";
 
 const queryClient = new QueryClient();
 
@@ -15,6 +16,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/programs" component={ProgramsPage} />
       <Route path="/saptaham" component={BhagavataSaptaham} />
+      <Route path="/satram" component={BhagavataSatram} />
       <Route component={NotFound} />
     </Switch>
   );
