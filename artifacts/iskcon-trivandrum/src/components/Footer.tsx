@@ -1,20 +1,19 @@
-import { MapPin, Phone, Mail, Facebook, Instagram, Youtube, MessageCircle } from "lucide-react";
+import { MapPin, Phone, Mail, Facebook, Twitter, Youtube } from "lucide-react";
+import iskconLogo from "@assets/image_1777306230907.png";
 
 export default function Footer() {
   return (
     <footer id="contact" className="bg-secondary text-white py-16">
       <div className="container mx-auto px-6 text-center">
-        
+
         <div className="flex justify-center mb-8">
           <div className="flex flex-col items-center">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" className="text-primary mb-4">
-              <path d="M12 2C12 2 15 7 15 11C15 15 12 20 12 20C12 20 9 15 9 11C9 7 12 2 12 2Z" fill="currentColor" fillOpacity="0.2"/>
-              <path d="M12 2C12 2 19 9 19 14C19 18 12 20 12 20" />
-              <path d="M12 2C12 2 5 9 5 14C5 18 12 20 12 20" />
-            </svg>
-            <span className="font-serif font-bold text-2xl tracking-wider text-white">
-              ISKCON TRIVANDRUM
-            </span>
+            <img
+              src={iskconLogo}
+              alt="ISKCON Trivandrum Kudappanakunnu"
+              className="w-32 h-32 md:w-40 md:h-40 object-contain mb-4 drop-shadow-[0_4px_18px_rgba(0,0,0,0.6)]"
+              data-testid="img-footer-logo"
+            />
           </div>
         </div>
 
@@ -34,17 +33,35 @@ export default function Footer() {
         </div>
 
         <div className="flex items-center justify-center gap-6 mb-12">
-          <a href="#" className="p-3 rounded-full bg-white/5 hover:bg-primary transition-colors text-white">
+          <a
+            href="https://www.facebook.com/manohargauradas"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+            className="p-3 rounded-full bg-white/5 hover:bg-primary transition-colors text-white"
+            data-testid="link-facebook"
+          >
             <Facebook className="w-5 h-5" />
           </a>
-          <a href="#" className="p-3 rounded-full bg-white/5 hover:bg-primary transition-colors text-white">
-            <Instagram className="w-5 h-5" />
+          <a
+            href="https://twitter.com/manohargauradas"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Twitter"
+            className="p-3 rounded-full bg-white/5 hover:bg-primary transition-colors text-white"
+            data-testid="link-twitter"
+          >
+            <Twitter className="w-5 h-5" />
           </a>
-          <a href="#" className="p-3 rounded-full bg-white/5 hover:bg-primary transition-colors text-white">
+          <a
+            href="https://www.youtube.com/channel/UCMKcvNdZkcWluNLoBdtU_-A"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube"
+            className="p-3 rounded-full bg-white/5 hover:bg-primary transition-colors text-white"
+            data-testid="link-youtube"
+          >
             <Youtube className="w-5 h-5" />
-          </a>
-          <a href="#" className="p-3 rounded-full bg-white/5 hover:bg-primary transition-colors text-white">
-            <MessageCircle className="w-5 h-5" />
           </a>
         </div>
 
