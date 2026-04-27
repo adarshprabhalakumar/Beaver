@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
+import { Link } from "wouter";
 import fireBg from "@assets/ChatGPT_Image_Apr_26,_2026,_11_12_14_AM_(1)_1777214040105.png";
 
-const programs = [
-  "Śrīmad Bhāgavata Saptāham",
-  "Śrīmad Bhāgavata Sūtram",
-  "Śrīmad Rāmāyaṇa Navāha Yajñam",
-  "Śrīmad Bhagavad Gītā Jñāna Yajñam"
+const programs: { label: string; to?: string }[] = [
+  { label: "ശ്രീമദ് ഭാഗവത സപ്‌താഹം", to: "/saptaham" },
+  { label: "Śrīmad Bhāgavata Sūtram" },
+  { label: "Śrīmad Rāmāyaṇa Navāha Yajñam" },
+  { label: "Śrīmad Bhagavad Gītā Jñāna Yajñam" }
 ];
 
 export default function Programs() {
@@ -39,24 +40,40 @@ export default function Programs() {
         </div>
 
         <div className="max-w-4xl mx-auto space-y-6">
-          {programs.map((program, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="relative overflow-hidden group rounded-lg"
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-lg" />
-              <div className="border border-primary/40 bg-black/65 backdrop-blur-md p-6 md:p-8 rounded-lg flex items-center justify-between transition-colors hover:border-primary/80 hover:bg-black/75 shadow-xl">
-                <h3 className="font-serif text-xl md:text-3xl text-white group-hover:text-primary transition-colors">{program}</h3>
-                <div className="w-8 h-8 rounded-full border border-primary flex items-center justify-center shrink-0">
-                  <div className="w-2 h-2 bg-primary rounded-full" />
+          {programs.map((program, index) => {
+            const card = (
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="relative overflow-hidden group rounded-lg"
+              >
+                <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-lg" />
+                <div className="border border-primary/40 bg-black/65 backdrop-blur-md p-6 md:p-8 rounded-lg flex items-center justify-between transition-colors hover:border-primary/80 hover:bg-black/75 shadow-xl">
+                  <h3 className="font-serif text-xl md:text-3xl text-white group-hover:text-primary transition-colors">
+                    {program.label}
+                  </h3>
+                  <div className="w-8 h-8 rounded-full border border-primary flex items-center justify-center shrink-0">
+                    <div className="w-2 h-2 bg-primary rounded-full" />
+                  </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+
+            return program.to ? (
+              <Link
+                key={index}
+                href={program.to}
+                className="block cursor-pointer"
+                data-testid={`link-program-${index}`}
+              >
+                {card}
+              </Link>
+            ) : (
+              <div key={index}>{card}</div>
+            );
+          })}
         </div>
       </div>
     </section>
