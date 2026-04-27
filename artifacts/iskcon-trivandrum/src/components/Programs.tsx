@@ -5,7 +5,7 @@ import fireBg from "@assets/ChatGPT_Image_Apr_26,_2026,_11_12_14_AM_(1)_17772140
 const programs: { label: string; to?: string }[] = [
   { label: "ശ്രീമദ് ഭാഗവത സപ്‌താഹം", to: "/saptaham" },
   { label: "ശ്രീമദ് ഭാഗവത സത്രം", to: "/satram" },
-  { label: "Śrīmad Rāmāyaṇa Navāha Yajñam" },
+  { label: "ശ്രീമദ് രാമായണ നവാഹ യജ്ഞം", to: "/ramayana" },
   { label: "Śrīmad Bhagavad Gītā Jñāna Yajñam" }
 ];
 
