@@ -8,12 +8,14 @@ export default function Footer() {
 
         <div className="flex justify-center mb-8">
           <div className="flex flex-col items-center">
-            <img
-              src={iskconLogo}
-              alt="ISKCON Trivandrum Kudappanakunnu"
-              className="w-32 h-32 md:w-40 md:h-40 object-contain mb-4 drop-shadow-[0_4px_18px_rgba(0,0,0,0.6)]"
-              data-testid="img-footer-logo"
-            />
+            <div className="rounded-full bg-[#fdf6e8] p-5 shadow-2xl ring-2 ring-primary/40 mb-4">
+              <img
+                src={iskconLogo}
+                alt="ISKCON Trivandrum Kudappanakunnu"
+                className="w-28 h-28 md:w-36 md:h-36 object-contain"
+                data-testid="img-footer-logo"
+              />
+            </div>
           </div>
         </div>
 

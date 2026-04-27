@@ -43,12 +43,14 @@ export default function Navbar() {
     >
       <div className="container mx-auto px-6 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-3 cursor-pointer" data-testid="link-home">
-          <img
-            src={iskconLogo}
-            alt="ISKCON Trivandrum Kudappanakunnu"
-            className="w-12 h-12 md:w-14 md:h-14 object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]"
-            data-testid="img-navbar-logo"
-          />
+          <div className="rounded-full bg-[#fdf6e8] p-1.5 shadow-md ring-1 ring-primary/30">
+            <img
+              src={iskconLogo}
+              alt="ISKCON Trivandrum Kudappanakunnu"
+              className="w-12 h-12 md:w-14 md:h-14 object-contain"
+              data-testid="img-navbar-logo"
+            />
+          </div>
           <span
             className={`hidden sm:inline font-serif font-bold text-base md:text-lg tracking-wider ${
               useDarkText ? "text-secondary" : "text-white"
