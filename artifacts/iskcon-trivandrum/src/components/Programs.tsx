@@ -6,7 +6,7 @@ const programs: { label: string; to?: string }[] = [
   { label: "ശ്രീമദ് ഭാഗവത സപ്‌താഹം", to: "/saptaham" },
   { label: "ശ്രീമദ് ഭാഗവത സത്രം", to: "/satram" },
   { label: "ശ്രീമദ് രാമായണ നവാഹ യജ്ഞം", to: "/ramayana" },
-  { label: "Śrīmad Bhagavad Gītā Jñāna Yajñam" }
+  { label: "ശ്രീമദ് ഭഗവത്ഗീതാ ജ്ഞാനയജ്ഞം", to: "/gita" }
 ];
 
 export default function Programs() {

@@ -8,6 +8,7 @@ import ProgramsPage from "@/pages/Programs";
 import BhagavataSaptaham from "@/pages/BhagavataSaptaham";
 import BhagavataSatram from "@/pages/BhagavataSatram";
 import RamayanaNavaha from "@/pages/RamayanaNavaha";
+import BhagavadGitaJnana from "@/pages/BhagavadGitaJnana";
 
 const queryClient = new QueryClient();
 
@@ -19,6 +20,7 @@ function Router() {
       <Route path="/saptaham" component={BhagavataSaptaham} />
       <Route path="/satram" component={BhagavataSatram} />
       <Route path="/ramayana" component={RamayanaNavaha} />
+      <Route path="/gita" component={BhagavadGitaJnana} />
       <Route component={NotFound} />
     </Switch>
   );
