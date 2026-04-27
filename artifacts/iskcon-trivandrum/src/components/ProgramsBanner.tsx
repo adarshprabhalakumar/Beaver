@@ -37,11 +37,23 @@ export default function ProgramsBanner() {
   const bgScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.15, 1.05, 1.2]);
   const bgOpacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.4, 1, 1, 0.5]);
 
-  const photoY = useTransform(scrollYProgress, [0, 1], ["12%", "-12%"]);
-  const photoX = useTransform(scrollYProgress, [0, 0.4, 1], ["8%", "0%", "-4%"]);
-  const photoRotate = useTransform(scrollYProgress, [0, 0.5, 1], [3, 0, -2]);
-  const photoScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.9, 1.02, 0.96]);
-  const glowOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.3, 0.9, 0.4]);
+  const photoY = useTransform(scrollYProgress, [0, 0.5, 1], ["18%", "0%", "-14%"]);
+  const photoX = useTransform(scrollYProgress, [0, 0.5, 1], ["14%", "0%", "-6%"]);
+  const photoRotateY = useTransform(scrollYProgress, [0, 0.5, 1], [22, 0, -8]);
+  const photoRotateZ = useTransform(scrollYProgress, [0, 0.5, 1], [4, 0, -2]);
+  const photoScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.7, 1.05, 1.18]);
+  const photoZ = useTransform(scrollYProgress, [0, 0.5, 1], [-180, 0, 90]);
+  const glowOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.15, 0.7, 1]);
+  const glowScale = useTransform(scrollYProgress, [0, 1], [0.85, 1.25]);
+  const photoShadow = useTransform(
+    scrollYProgress,
+    [0, 0.5, 1],
+    [
+      "0 10px 25px rgba(0,0,0,0.35)",
+      "0 25px 60px rgba(0,0,0,0.55)",
+      "0 45px 100px rgba(0,0,0,0.75)"
+    ]
+  );
 
   const textX = useTransform(scrollYProgress, [0, 0.4, 1], ["-8%", "0%", "4%"]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0.5]);
@@ -142,27 +154,43 @@ export default function ProgramsBanner() {
                 Maharaj, serving for over 20 years.
               </motion.p>
             </motion.div>
-            <motion.div
+            <div
               className="relative"
-              style={{ y: photoY, x: photoX, rotate: photoRotate, scale: photoScale }}
+              style={{ perspective: "1200px", perspectiveOrigin: "50% 50%" }}
             >
               <motion.div
-                style={{ opacity: glowOpacity }}
-                className="absolute -inset-3 bg-gradient-to-br from-primary/60 via-accent/40 to-primary/60 rounded-xl blur-2xl"
-              />
-              <div className="relative overflow-hidden rounded-xl border-2 border-primary/60 shadow-2xl">
-                <img
-                  src={personPhoto}
-                  alt="Manohar Gaura Das"
-                  className="w-full h-auto block"
-                  data-testid="img-person-photo"
+                className="relative will-change-transform"
+                style={{
+                  y: photoY,
+                  x: photoX,
+                  z: photoZ,
+                  rotateY: photoRotateY,
+                  rotateZ: photoRotateZ,
+                  scale: photoScale,
+                  transformStyle: "preserve-3d"
+                }}
+              >
+                <motion.div
+                  style={{ opacity: glowOpacity, scale: glowScale }}
+                  className="absolute -inset-4 bg-gradient-to-br from-primary/70 via-accent/50 to-primary/70 rounded-2xl blur-3xl"
                 />
                 <motion.div
-                  style={{ opacity: sheenOpacity }}
-                  className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent pointer-events-none"
-                />
-              </div>
-            </motion.div>
+                  style={{ boxShadow: photoShadow }}
+                  className="relative overflow-hidden rounded-xl border-2 border-primary/60"
+                >
+                  <img
+                    src={personPhoto}
+                    alt="Manohar Gaura Das"
+                    className="w-full h-auto block"
+                    data-testid="img-person-photo"
+                  />
+                  <motion.div
+                    style={{ opacity: sheenOpacity }}
+                    className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent pointer-events-none"
+                  />
+                </motion.div>
+              </motion.div>
+            </div>
           </div>
         </motion.div>
 
