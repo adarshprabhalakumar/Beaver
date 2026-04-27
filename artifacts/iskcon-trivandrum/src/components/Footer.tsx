@@ -1,5 +1,5 @@
 import { MapPin, Phone, Mail, Facebook, Twitter, Youtube } from "lucide-react";
-import iskconLogo from "@assets/image_1777306230907.png";
+import iskconLogo from "@assets/image-removebg-preview_1777306505778.png";
 
 export default function Footer() {
   return (

@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link, useLocation } from "wouter";
 import { Facebook, Twitter, Youtube } from "lucide-react";
 import { useEffect, useState } from "react";
-import iskconLogo from "@assets/image_1777306230907.png";
+import iskconLogo from "@assets/image-removebg-preview_1777306505778.png";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -43,18 +43,12 @@ export default function Navbar() {
     >
       <div className="container mx-auto px-6 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-3 cursor-pointer" data-testid="link-home">
-          <div
-            className={`rounded-full p-1.5 transition-colors ${
-              useDarkText ? "bg-transparent" : "bg-white/85 backdrop-blur-sm shadow-md"
-            }`}
-          >
-            <img
-              src={iskconLogo}
-              alt="ISKCON Trivandrum Kudappanakunnu"
-              className="w-12 h-12 md:w-14 md:h-14 object-contain"
-              data-testid="img-navbar-logo"
-            />
-          </div>
+          <img
+            src={iskconLogo}
+            alt="ISKCON Trivandrum Kudappanakunnu"
+            className="w-12 h-12 md:w-14 md:h-14 object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]"
+            data-testid="img-navbar-logo"
+          />
           <span
             className={`hidden sm:inline font-serif font-bold text-base md:text-lg tracking-wider ${
               useDarkText ? "text-secondary" : "text-white"
